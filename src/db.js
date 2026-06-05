@@ -1,5 +1,6 @@
 import './config.js'
 import { createClient } from '@supabase/supabase-js'
+import ws from 'ws'
 
 if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) {
   console.error('Environment variables check failed!')
@@ -10,6 +11,9 @@ if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) {
 export const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SECRET_KEY,
-  { auth: { persistSession: false } }
+  { 
+    auth: { persistSession: false },
+    realtime: { transport: ws }
+  }
 )
 
