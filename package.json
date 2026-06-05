@@ -1,0 +1,19 @@
+{
+  "name": "brewboard-crm-mcp",
+  "version": "1.0.0",
+  "description": "BrewBoard CRM MCP server — analytics + post-visit messaging for Claude.ai",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "@supabase/supabase-js": "2.106.2",
+    "zod": "3.24.4"
+  }
+}
