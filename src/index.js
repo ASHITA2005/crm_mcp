@@ -1,3 +1,4 @@
+import './config.js'
 import http                           from 'node:http'
 import { McpServer }                  from '@modelcontextprotocol/sdk/server/mcp.js'
 import { SSEServerTransport }         from '@modelcontextprotocol/sdk/server/sse.js'
@@ -5,7 +6,11 @@ import { verifyApiKey }               from './auth.js'
 import { registerAnalyticsTools }     from './tools/analytics.js'
 import { registerMessagingTools }     from './tools/messaging.js'
 
-if (!process.env.MCP_API_KEY) throw new Error('MCP_API_KEY is required')
+if (!process.env.MCP_API_KEY) {
+  console.error('Environment variables check failed!')
+  console.error('Available env keys:', Object.keys(process.env).filter(k => !/key|secret|pass|token/i.test(k)))
+  throw new Error('MCP_API_KEY is a required environment variable.')
+}
 
 const server = new McpServer({
   name: 'brewboard-crm',
