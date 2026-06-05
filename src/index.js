@@ -31,7 +31,7 @@ const httpServer = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({ error: 'Unauthorized' }))
   }
 
-  // SSE connection — Claude.ai connects here
+  // SSE connection — Gemini or other MCP clients connect here
   if (req.url === '/sse' && req.method === 'GET') {
     const transport = new SSEServerTransport('/message', res)
     transports[transport.sessionId] = transport

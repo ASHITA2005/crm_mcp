@@ -28,12 +28,12 @@ Supabase database for analytics and post-visit customer messaging.
 ## Endpoints
 
 - `GET /health` — health check (no auth)
-- `GET /sse` — SSE connection for Claude.ai (requires Bearer token)
+- `GET /sse` — SSE connection for Gemini/MCP client (requires Bearer token)
 - `POST /message?sessionId=X` — MCP tool call handler (requires Bearer token)
 
-## Connect to Claude.ai
+## Connect to Gemini / MCP Client
 
-Settings → Integrations → Add MCP server:
+Configure your Gemini/MCP-compatible client with the following details:
 - Name: `BrewBoard CRM`
 - URL: `https://your-railway-url.up.railway.app/sse`
 - Auth header: `Authorization: Bearer YOUR_MCP_API_KEY`

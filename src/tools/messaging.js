@@ -107,4 +107,41 @@ export function registerMessagingTools(server) {
     }
   )
 
+  // ── TOOL 10: Get Outreach History ─────────────────────────────────────────
+  server.tool(
+    'get_outreach_history',
+    'Retrieve historical records of outreach messages dispatched to customers.',
+    {
+      start_date: z.string().optional().describe('Filter messages sent on or after this date (ISO format)'),
+      end_date:   z.string().optional().describe('Filter messages sent on or before this date (ISO format)'),
+      limit:      z.number().int().min(1).max(100).default(50).describe('Limit the number of records returned (default 50)'),
+    },
+    async ({ start_date, end_date, limit }) => {
+      let query = supabase
+        .from('crm_messages')
+        .select('id, user_id, channel, subject, body, sent_at, triggered_by')
+
+      if (start_date) {
+        query = query.gte('sent_at', start_date)
+      }
+      if (end_date) {
+        const eod = (d) => `${d}T23:59:59.999Z`
+        query = query.lte('sent_at', eod(end_date))
+      }
+
+      const { data, error } = await query
+        .order('sent_at', { ascending: false })
+        .limit(limit)
+
+      if (error) throw new Error(`Supabase error: ${error.message}`)
+
+      return {
+        content: [{
+          type: 'text',
+          text: JSON.stringify(data || [], null, 2)
+        }]
+      }
+    }
+  )
+
 } // end registerMessagingTools
